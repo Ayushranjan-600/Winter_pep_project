@@ -1,0 +1,39 @@
+{% extends 'lms/emails/base_email.html' %}
+
+{% block body %}
+<h2>📝 New Assignment Posted!</h2>
+
+<p>Your teacher has posted a new assignment. Make sure to submit before the deadline!</p>
+
+<div class="info-card">
+  <div class="info-row">
+    <span class="info-label">Assignment</span>
+    <span class="info-value">{{ assignment.title }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Course</span>
+    <span class="info-value">{{ course.title }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Due Date</span>
+    <span class="info-value">{{ assignment.due_date|date:"N j, Y — H:i" }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Max Marks</span>
+    <span class="info-value">{{ assignment.max_marks }} points</span>
+  </div>
+</div>
+
+<p><strong>Description:</strong></p>
+<p style="background:#f8f9fc; padding:12px 16px; border-radius:6px; font-style:italic;">
+  {{ assignment.description }}
+</p>
+
+<div class="alert alert-warning">
+  ⏰ <strong>Don't forget!</strong> The deadline is {{ assignment.due_date|date:"N j, Y" }} at {{ assignment.due_date|time:"H:i" }}.
+</div>
+
+<div style="text-align: center;">
+  <a href="{{ submit_url }}" class="btn-cta">Submit Assignment →</a>
+</div>
+{% endblock %}

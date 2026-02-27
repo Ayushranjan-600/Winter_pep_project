@@ -1,0 +1,33 @@
+{% extends 'lms/emails/base_email.html' %}
+
+{% block body %}
+<h2>✅ Enrollment Confirmed!</h2>
+
+<p>Hi {{ student.first_name|default:student.username }},</p>
+<p>Great news! You have successfully enrolled in the following course:</p>
+
+<div class="info-card">
+  <div class="info-row">
+    <span class="info-label">Course</span>
+    <span class="info-value">{{ course.title }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Instructor</span>
+    <span class="info-value">{{ course.teacher.get_full_name|default:course.teacher.username }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Enrolled On</span>
+    <span class="info-value">{% now "N j, Y" %}</span>
+  </div>
+</div>
+
+<div class="alert alert-success">
+  🎓 You now have full access to all lessons, materials, and assignments in this course.
+</div>
+
+<p>Get started right away — your first lesson is waiting!</p>
+
+<div style="text-align: center;">
+  <a href="{{ course_url }}" class="btn-cta">Go to Course →</a>
+</div>
+{% endblock %}

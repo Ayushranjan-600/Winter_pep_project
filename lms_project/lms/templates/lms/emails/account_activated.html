@@ -1,0 +1,27 @@
+{% extends 'lms/emails/base_email.html' %}
+
+{% block body %}
+<h2>✅ Your Account Has Been Activated!</h2>
+
+<p>Hi {{ user.first_name|default:user.username }},</p>
+<p>Good news! Your <strong>{{ site_name }}</strong> account has been <strong>activated</strong> by an administrator. You can now log in and access the platform.</p>
+
+<div class="alert alert-success">
+  🎉 Your account is now fully active. Welcome back!
+</div>
+
+<div class="info-card">
+  <div class="info-row">
+    <span class="info-label">Username</span>
+    <span class="info-value">{{ user.username }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Role</span>
+    <span class="info-value">{{ user.role|title }}</span>
+  </div>
+</div>
+
+<div style="text-align: center;">
+  <a href="{{ login_url }}" class="btn-cta">Log In Now →</a>
+</div>
+{% endblock %}

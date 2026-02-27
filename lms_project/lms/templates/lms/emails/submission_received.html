@@ -1,0 +1,35 @@
+{% extends 'lms/emails/base_email.html' %}
+
+{% block body %}
+<h2>📬 New Submission Received!</h2>
+
+<p>Hi {{ teacher.first_name|default:teacher.username }},</p>
+<p>A student has submitted their work for one of your assignments. It's waiting for your review!</p>
+
+<div class="info-card">
+  <div class="info-row">
+    <span class="info-label">Student</span>
+    <span class="info-value">{{ student.get_full_name|default:student.username }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Assignment</span>
+    <span class="info-value">{{ assignment.title }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Course</span>
+    <span class="info-value">{{ course.title }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Submitted At</span>
+    <span class="info-value">{{ submission.submitted_at|date:"N j, Y — H:i" }}</span>
+  </div>
+</div>
+
+<div class="alert alert-info">
+  📋 Log in to download the submission file and assign a grade.
+</div>
+
+<div style="text-align: center;">
+  <a href="{{ submissions_url }}" class="btn-cta">Review Submission →</a>
+</div>
+{% endblock %}

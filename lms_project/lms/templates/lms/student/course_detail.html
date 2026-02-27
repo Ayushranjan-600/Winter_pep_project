@@ -1,0 +1,102 @@
+{% extends 'lms/base.html' %}
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-1">
+            <li class="breadcrumb-item"><a href="{% url 'my_courses' %}">My Courses</a></li>
+            <li class="breadcrumb-item active">{{ course.title }}</li>
+        </ol>
+    </nav>
+    <h4 class="mb-0">{{ course.title }}</h4>
+    <small class="text-muted">By {{ course.teacher.get_full_name|default:course.teacher.username }}</small>
+</div>
+
+<div class="row g-4">
+    <!-- Lessons -->
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-book me-2"></i>Lessons ({{ lessons|length }})</h6>
+            </div>
+            <div class="card-body p-0">
+                {% if lessons %}
+                <div class="list-group list-group-flush">
+                    {% for lesson in lessons %}
+                    <a href="{% url 'lesson_detail' lesson_id=lesson.id %}"
+                       class="list-group-item list-group-item-action py-3 px-4">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center me-3"
+                                 style="width:35px;height:35px;background:#0f3460;color:white;font-size:0.85rem;flex-shrink:0;">
+                                {{ forloop.counter }}
+                            </div>
+                            <div>
+                                <div class="fw-semibold">{{ lesson.title }}</div>
+                                <small class="text-muted">{{ lesson.content|truncatewords:10 }}</small>
+                            </div>
+                            {% if lesson.pdf_file %}
+                            <span class="badge bg-danger ms-auto">PDF</span>
+                            {% endif %}
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-book" style="font-size:2rem;"></i>
+                    <p class="mt-2">No lessons added yet.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Assignments -->
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-clipboard-check me-2"></i>Assignments ({{ assignments|length }})</h6>
+            </div>
+            <div class="card-body p-0">
+                {% if assignments %}
+                <div class="list-group list-group-flush">
+                    {% for assignment in assignments %}
+                    <div class="list-group-item py-3 px-4">
+                        <div class="fw-semibold">{{ assignment.title }}</div>
+                        <small class="text-muted">{{ assignment.description|truncatewords:10 }}</small>
+                        <div class="mt-2 d-flex align-items-center justify-content-between">
+                            <span class="badge {% if assignment.is_past_due %}bg-secondary{% else %}bg-warning text-dark{% endif %}">
+                                {{ assignment.due_date|date:"M d" }}
+                            </span>
+                            {% if assignment.id in submitted_ids %}
+                                <span class="badge bg-success"><i class="bi bi-check me-1"></i>Submitted</span>
+                            {% elif not assignment.is_past_due %}
+                                <a href="{% url 'submit_assignment' assignment_id=assignment.id %}"
+                                   class="btn btn-sm btn-outline-danger">Submit</a>
+                            {% else %}
+                                <span class="badge bg-danger">Past Due</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-clipboard" style="font-size:2rem;"></i>
+                    <p class="mt-2">No assignments yet.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Course Info -->
+        <div class="card border-0 shadow-sm mt-3">
+            <div class="card-body p-4">
+                <h6 class="fw-bold mb-3">About This Course</h6>
+                <p class="text-muted small">{{ course.description }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

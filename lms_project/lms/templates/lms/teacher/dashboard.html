@@ -1,0 +1,124 @@
+{% extends 'lms/base.html' %}
+{% block title %}Teacher Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h4 class="mb-0"><i class="bi bi-speedometer2 me-2 text-warning"></i>
+            Welcome, {{ request.user.first_name|default:request.user.username }}!</h4>
+        <small class="text-muted">Manage your courses and students</small>
+    </div>
+    <a href="{% url 'create_course' %}" class="btn btn-danger">
+        <i class="bi bi-plus-circle me-2"></i>New Course
+    </a>
+</div>
+
+<!-- Stats -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card text-white" style="background: linear-gradient(135deg, #0f3460, #1a1a2e);">
+            <div class="card-body p-4">
+                <p class="mb-1 opacity-75">My Courses</p>
+                <h2 class="mb-0 fw-bold">{{ courses|length }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-white" style="background: linear-gradient(135deg, #11998e, #38ef7d);">
+            <div class="card-body p-4">
+                <p class="mb-1 opacity-75">Total Students</p>
+                <h2 class="mb-0 fw-bold">{{ total_students }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-white" style="background: linear-gradient(135deg, #e94560, #c62a47);">
+            <div class="card-body p-4">
+                <p class="mb-1 opacity-75">Pending Reviews</p>
+                <h2 class="mb-0 fw-bold">{{ recent_submissions|length }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- My Courses -->
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-collection me-2"></i>My Courses</h6>
+            </div>
+            <div class="card-body p-0">
+                {% if courses %}
+                <div class="list-group list-group-flush">
+                    {% for course in courses %}
+                    <div class="list-group-item py-3 px-4">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <a href="{% url 'teacher_course_detail' course_id=course.id %}"
+                                   class="fw-semibold text-decoration-none text-dark">{{ course.title }}</a>
+                                <div class="mt-1">
+                                    <span class="badge bg-light text-dark border me-1">
+                                        <i class="bi bi-people me-1"></i>{{ course.student_count }} students
+                                    </span>
+                                    {% if course.is_active %}
+                                        <span class="badge bg-success">Active</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Inactive</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'teacher_course_detail' course_id=course.id %}"
+                                   class="btn btn-sm btn-outline-primary">Manage</a>
+                                <a href="{% url 'edit_course' course_id=course.id %}"
+                                   class="btn btn-sm btn-outline-secondary">Edit</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-5 text-muted">
+                    <i class="bi bi-journal-plus" style="font-size:3rem;"></i>
+                    <p class="mt-2">No courses yet. <a href="{% url 'create_course' %}">Create your first course!</a></p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Pending Submissions -->
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-inbox me-2"></i>Submissions to Review</h6>
+            </div>
+            <div class="card-body p-0">
+                {% if recent_submissions %}
+                <div class="list-group list-group-flush">
+                    {% for sub in recent_submissions %}
+                    <div class="list-group-item py-3 px-4">
+                        <div class="fw-semibold">{{ sub.student.username }}</div>
+                        <small class="text-muted">{{ sub.assignment.title }}</small><br>
+                        <small class="text-muted">{{ sub.assignment.course.title }}</small>
+                        <div class="mt-2">
+                            <a href="{% url 'grade_submission' submission_id=sub.id %}"
+                               class="btn btn-sm btn-warning text-dark">
+                                <i class="bi bi-pencil me-1"></i>Grade
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-5 text-muted">
+                    <i class="bi bi-check2-all" style="font-size:2.5rem;color:#28a745;"></i>
+                    <p class="mt-2">All submissions reviewed!</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

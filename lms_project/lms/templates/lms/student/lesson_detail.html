@@ -1,0 +1,51 @@
+{% extends 'lms/base.html' %}
+{% block title %}{{ lesson.title }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-1">
+            <li class="breadcrumb-item"><a href="{% url 'course_detail_student' course_id=lesson.course.id %}">{{ lesson.course.title }}</a></li>
+            <li class="breadcrumb-item active">{{ lesson.title }}</li>
+        </ol>
+    </nav>
+    <h4 class="mb-0">{{ lesson.title }}</h4>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-lg-5">
+
+                <!-- Lesson content -->
+                <div class="lesson-content mb-4" style="line-height:1.8; font-size:1.05rem;">
+                    {{ lesson.content|linebreaks }}
+                </div>
+
+                <!-- PDF download button -->
+                {% if lesson.pdf_file %}
+                <hr>
+                <div class="d-flex align-items-center p-3 rounded" style="background:#fff3f5;">
+                    <i class="bi bi-file-earmark-pdf text-danger me-3" style="font-size:2rem;"></i>
+                    <div>
+                        <div class="fw-semibold">Attached Material</div>
+                        <small class="text-muted">PDF document available for download</small>
+                    </div>
+                    <a href="{{ lesson.pdf_file.url }}" class="btn btn-danger ms-auto" download>
+                        <i class="bi bi-download me-2"></i>Download PDF
+                    </a>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <a href="{% url 'course_detail_student' course_id=lesson.course.id %}"
+               class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-2"></i>Back to Course
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'lms/emails/base_email.html' %}
+
+{% block body %}
+<h2>🎉 Welcome to EduLMS, {{ user.first_name|default:user.username }}!</h2>
+
+<p>We're thrilled to have you join our learning community. Your student account has been created successfully and you're ready to start learning!</p>
+
+<div class="info-card">
+  <div class="info-row">
+    <span class="info-label">Username</span>
+    <span class="info-value">{{ user.username }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Email</span>
+    <span class="info-value">{{ user.email }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Role</span>
+    <span class="info-value">Student</span>
+  </div>
+</div>
+
+<p>Here's what you can do right now:</p>
+<p>
+  🔍 <strong>Browse Courses</strong> — Explore all available courses<br>
+  📚 <strong>Enroll</strong> — Join courses that interest you<br>
+  📖 <strong>Learn</strong> — Access lessons and download materials<br>
+  📝 <strong>Submit Assignments</strong> — Upload your work and get graded
+</p>
+
+<div style="text-align: center;">
+  <a href="{{ login_url }}" class="btn-cta">Start Learning →</a>
+</div>
+
+<hr class="divider">
+<p style="font-size:13px; color:#888;">
+  If you did not create this account, please contact our support team immediately.
+</p>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'lms/base.html' %}
+{% block title %}Send Test Email{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h4 class="mb-0"><i class="bi bi-send me-2"></i>Send Test Email</h4>
+    <small class="text-muted">Verify your email configuration is working</small>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Send To</label>
+                        <input type="email" name="test_email" class="form-control"
+                               placeholder="recipient@example.com" required
+                               value="{{ request.user.email }}">
+                        <div class="form-text">Enter the email address to receive the test email.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Email Template</label>
+                        <select name="template_type" class="form-select">
+                            <option value="welcome">Welcome (Student Registration)</option>
+                            <option value="enrollment">Enrollment Confirmation</option>
+                            <option value="assignment">New Assignment Notification</option>
+                            <option value="grade">Grade Posted</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger px-4">
+                        <i class="bi bi-send me-2"></i>Send Test Email
+                    </button>
+                    <a href="{% url 'admin_email_settings' %}" class="btn btn-outline-secondary ms-2">
+                        Back
+                    </a>
+                </form>
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-3">
+            <i class="bi bi-info-circle me-2"></i>
+            <strong>Console mode?</strong> If you're using the console email backend,
+            the email will appear in your terminal window instead of being delivered.
+        </div>
+    </div>
+</div>
+{% endblock %}

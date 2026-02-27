@@ -1,0 +1,52 @@
+{% extends 'lms/emails/base_email.html' %}
+
+{% block body %}
+<h2>🏆 Your Assignment Has Been Graded!</h2>
+
+<p>Hi {{ student.first_name|default:student.username }},</p>
+<p>Your teacher has reviewed and graded your submission. Here are your results:</p>
+
+<div style="text-align:center; margin: 24px 0;">
+  <div class="grade-badge {% if percentage >= 70 %}{% elif percentage >= 50 %}avg{% else %}fail{% endif %}">
+    {{ submission.marks }} / {{ assignment.max_marks }}
+  </div>
+  <div style="font-size: 20px; font-weight: 700; color: #1a1a2e; margin-top: 8px;">
+    {{ percentage }}%
+  </div>
+  <div style="color: #888; font-size: 13px;">
+    {% if percentage >= 70 %}
+      🌟 Excellent work!
+    {% elif percentage >= 50 %}
+      👍 Good effort — keep it up!
+    {% else %}
+      💪 Keep practicing — you'll get there!
+    {% endif %}
+  </div>
+</div>
+
+<div class="info-card">
+  <div class="info-row">
+    <span class="info-label">Assignment</span>
+    <span class="info-value">{{ assignment.title }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Course</span>
+    <span class="info-value">{{ course.title }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Marks Awarded</span>
+    <span class="info-value">{{ submission.marks }} out of {{ assignment.max_marks }}</span>
+  </div>
+</div>
+
+{% if submission.feedback %}
+<p><strong>Teacher's Feedback:</strong></p>
+<div style="background: #f0f7ff; border-left: 4px solid #4285f4; padding: 14px 18px; border-radius: 6px; font-style:italic; color:#333;">
+  {{ submission.feedback }}
+</div>
+{% endif %}
+
+<div style="text-align: center; margin-top: 24px;">
+  <a href="{{ grades_url }}" class="btn-cta">View All Grades →</a>
+</div>
+{% endblock %}

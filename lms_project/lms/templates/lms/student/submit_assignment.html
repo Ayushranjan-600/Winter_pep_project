@@ -1,0 +1,53 @@
+{% extends 'lms/base.html' %}
+{% block title %}Submit Assignment{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h4 class="mb-0"><i class="bi bi-upload me-2"></i>Submit Assignment</h4>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+
+        <!-- Assignment info -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h5 class="fw-bold">{{ assignment.title }}</h5>
+                <p class="text-muted">{{ assignment.description }}</p>
+                <div class="d-flex gap-3">
+                    <span class="badge bg-info text-dark">
+                        <i class="bi bi-collection me-1"></i>{{ assignment.course.title }}
+                    </span>
+                    <span class="badge {% if assignment.is_past_due %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+                        <i class="bi bi-calendar me-1"></i>Due: {{ assignment.due_date|date:"M d, Y H:i" }}
+                    </span>
+                    <span class="badge bg-secondary">
+                        Max: {{ assignment.max_marks }} marks
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload form -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h6 class="fw-bold mb-3">Upload Your Submission</h6>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Select File</label>
+                        {{ form.file }}
+                        <div class="form-text">Upload your assignment file (PDF, DOCX, ZIP, etc.)</div>
+                    </div>
+                    <button type="submit" class="btn btn-danger px-4">
+                        <i class="bi bi-upload me-2"></i>Submit Assignment
+                    </button>
+                    <a href="{% url 'course_detail_student' course_id=assignment.course.id %}"
+                       class="btn btn-outline-secondary ms-2">Cancel</a>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

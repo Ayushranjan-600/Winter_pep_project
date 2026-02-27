@@ -1,0 +1,18 @@
+{% extends 'lms/emails/base_email.html' %}
+
+{% block body %}
+<h2>⛔ Your Account Has Been Deactivated</h2>
+
+<p>Hi {{ user.first_name|default:user.username }},</p>
+<p>Your <strong>{{ site_name }}</strong> account has been <strong>deactivated</strong> by an administrator. You will not be able to log in until your account is reactivated.</p>
+
+<div class="alert alert-danger">
+  Your access to the platform has been temporarily suspended.
+</div>
+
+<p>If you believe this was done in error, or if you have any questions, please contact our support team.</p>
+
+<p style="margin-top:20px;">
+  📧 <a href="mailto:support@edulms.com" style="color:#e94560;">support@edulms.com</a>
+</p>
+{% endblock %}

@@ -1,0 +1,161 @@
+{% extends 'lms/base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h4 class="mb-0"><i class="bi bi-speedometer2 me-2 text-danger"></i>Admin Dashboard</h4>
+    <small class="text-muted">System overview and management</small>
+</div>
+
+<!-- Stats Row -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card text-white" style="background: linear-gradient(135deg, #11998e, #38ef7d);">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="mb-1 opacity-75 small">Total Students</p>
+                        <h2 class="mb-0 fw-bold">{{ total_students }}</h2>
+                    </div>
+                    <i class="bi bi-mortarboard" style="font-size:2.5rem;opacity:0.5;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-white" style="background: linear-gradient(135deg, #f7971e, #ffd200);">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="mb-1 opacity-75 small">Total Teachers</p>
+                        <h2 class="mb-0 fw-bold">{{ total_teachers }}</h2>
+                    </div>
+                    <i class="bi bi-person-badge" style="font-size:2.5rem;opacity:0.5;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-white" style="background: linear-gradient(135deg, #0f3460, #533483);">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="mb-1 opacity-75 small">Total Courses</p>
+                        <h2 class="mb-0 fw-bold">{{ total_courses }}</h2>
+                    </div>
+                    <i class="bi bi-collection" style="font-size:2.5rem;opacity:0.5;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-white" style="background: linear-gradient(135deg, #e94560, #c62a47);">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="mb-1 opacity-75 small">Total Enrollments</p>
+                        <h2 class="mb-0 fw-bold">{{ total_enrollments }}</h2>
+                    </div>
+                    <i class="bi bi-person-check" style="font-size:2.5rem;opacity:0.5;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Recent Users -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-people me-2"></i>Recent Users</h6>
+                <a href="{% url 'admin_users' %}" class="btn btn-sm btn-outline-secondary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for user in recent_users %}
+                    <div class="list-group-item py-3 px-4 d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center me-3"
+                                 style="width:38px;height:38px;
+                                 background:{% if user.role == 'student' %}#11998e{% elif user.role == 'teacher' %}#f7971e{% else %}#e94560{% endif %};
+                                 color:white;font-weight:600;">
+                                {{ user.username|first|upper }}
+                            </div>
+                            <div>
+                                <div class="fw-semibold">{{ user.username }}</div>
+                                <small class="text-muted">{{ user.date_joined|date:"M d, Y" }}</small>
+                            </div>
+                        </div>
+                        <span class="badge
+                            {% if user.role == 'student' %}bg-success
+                            {% elif user.role == 'teacher' %}bg-warning text-dark
+                            {% else %}bg-danger{% endif %}">
+                            {{ user.role|title }}
+                        </span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Courses -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-collection me-2"></i>Recent Courses</h6>
+                <a href="{% url 'admin_courses' %}" class="btn btn-sm btn-outline-secondary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for course in courses %}
+                    <div class="list-group-item py-3 px-4 d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="fw-semibold">{{ course.title }}</div>
+                            <small class="text-muted">
+                                By {{ course.teacher.username }} ·
+                                {{ course.student_count }} student{{ course.student_count|pluralize }}
+                            </small>
+                        </div>
+                        <a href="{% url 'admin_delete_course' course_id=course.id %}"
+                           class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h6 class="fw-bold mb-3">Quick Actions</h6>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'admin_add_teacher' %}" class="btn btn-warning text-dark">
+                        <i class="bi bi-person-plus me-2"></i>Add Teacher
+                    </a>
+                    <a href="{% url 'admin_users' %}?role=student" class="btn btn-success">
+                        <i class="bi bi-people me-2"></i>View Students
+                    </a>
+                    <a href="{% url 'admin_users' %}?role=teacher" class="btn btn-info text-white">
+                        <i class="bi bi-person-badge me-2"></i>View Teachers
+                    </a>
+                    <a href="{% url 'admin_courses' %}" class="btn btn-primary">
+                        <i class="bi bi-collection me-2"></i>All Courses
+                    </a>
+                    <a href="{% url 'admin_email_settings' %}" class="btn btn-secondary">
+                        <i class="bi bi-envelope-check me-2"></i>Email Settings
+                    </a>
+                    <a href="/admin/" class="btn btn-dark">
+                        <i class="bi bi-gear me-2"></i>Django Admin Panel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

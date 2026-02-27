@@ -1,0 +1,33 @@
+{% extends 'lms/emails/base_email.html' %}
+
+{% block body %}
+<h2>🎉 New Student Enrolled!</h2>
+
+<p>Hi {{ teacher.first_name|default:teacher.username }},</p>
+<p>A new student has just enrolled in your course. Your class is growing!</p>
+
+<div class="info-card">
+  <div class="info-row">
+    <span class="info-label">Student Name</span>
+    <span class="info-value">{{ student.get_full_name|default:student.username }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Username</span>
+    <span class="info-value">{{ student.username }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Course</span>
+    <span class="info-value">{{ course.title }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Enrolled On</span>
+    <span class="info-value">{% now "N j, Y" %}</span>
+  </div>
+</div>
+
+<p>You can view all enrolled students and manage your course from the dashboard.</p>
+
+<div style="text-align: center;">
+  <a href="{{ course_url }}" class="btn-cta">View Course →</a>
+</div>
+{% endblock %}

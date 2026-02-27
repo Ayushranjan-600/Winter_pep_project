@@ -1,0 +1,39 @@
+{% extends 'lms/emails/base_email.html' %}
+
+{% block body %}
+<h2>👩‍🏫 Your Teacher Account is Ready!</h2>
+
+<p>Hi {{ teacher.first_name|default:teacher.username }},</p>
+<p>An administrator has created a teacher account for you on <strong>{{ site_name }}</strong>. You can now log in and start creating courses!</p>
+
+<div class="info-card">
+  <div class="info-row">
+    <span class="info-label">Username</span>
+    <span class="info-value">{{ teacher.username }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Temporary Password</span>
+    <span class="info-value">{{ raw_password }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Role</span>
+    <span class="info-value">Teacher</span>
+  </div>
+</div>
+
+<div class="alert alert-warning">
+  ⚠️ <strong>Security Notice:</strong> Please change your password after your first login via your Profile settings.
+</div>
+
+<p>As a teacher you can:</p>
+<p>
+  📚 <strong>Create Courses</strong> — Build structured learning paths<br>
+  📖 <strong>Add Lessons</strong> — Upload text content and PDF materials<br>
+  📝 <strong>Set Assignments</strong> — Create tasks with due dates<br>
+  ✅ <strong>Grade Students</strong> — Review submissions and award marks
+</p>
+
+<div style="text-align: center;">
+  <a href="{{ login_url }}" class="btn-cta">Log In Now →</a>
+</div>
+{% endblock %}

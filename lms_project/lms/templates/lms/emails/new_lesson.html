@@ -1,0 +1,36 @@
+{% extends 'lms/emails/base_email.html' %}
+
+{% block body %}
+<h2>📖 New Lesson Available!</h2>
+
+<p>A new lesson has been published in one of your enrolled courses. Time to learn something new!</p>
+
+<div class="info-card">
+  <div class="info-row">
+    <span class="info-label">Lesson</span>
+    <span class="info-value">{{ lesson.title }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Course</span>
+    <span class="info-value">{{ course.title }}</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Teacher</span>
+    <span class="info-value">{{ course.teacher.get_full_name|default:course.teacher.username }}</span>
+  </div>
+  {% if lesson.pdf_file %}
+  <div class="info-row">
+    <span class="info-label">Material</span>
+    <span class="info-value">📎 PDF Attached</span>
+  </div>
+  {% endif %}
+</div>
+
+<div class="alert alert-info">
+  💡 Log in to read the full lesson content{% if lesson.pdf_file %} and download the attached PDF{% endif %}.
+</div>
+
+<div style="text-align: center;">
+  <a href="{{ lesson_url }}" class="btn-cta">Read Lesson →</a>
+</div>
+{% endblock %}
